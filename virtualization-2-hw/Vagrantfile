@@ -1,0 +1,103 @@
+ISO = "bento/ubuntu-24.04"
+NET = "192.168.56."
+DOMAIN = ".netology"
+HOST_PREFIX = "server"
+
+servers = [
+  {
+    :hostname => HOST_PREFIX + "1" + DOMAIN,
+    :ip => NET + "11",
+    :ssh_host => 20011,
+    :ssh_vm => 22,
+    :ram => 2048,
+    :core => 2
+  }
+]
+
+Vagrant.configure(2) do |config|
+
+  # Отключаем синхронизацию каталогов
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  servers.each do |machine|
+
+    config.vm.define machine[:hostname] do |node|
+
+      # Образ операционной системы
+      node.vm.box = ISO
+
+      # Архитектура Apple Silicon
+      node.vm.box_architecture = "arm64"
+
+      # Имя виртуальной машины
+      node.vm.hostname = machine[:hostname]
+
+      # Второй сетевой адаптер Host-Only
+      node.vm.network "private_network",
+        ip: machine[:ip],
+        netmask: "255.255.255.0"
+
+      # Проброс SSH
+      node.vm.network "forwarded_port",
+        guest: machine[:ssh_vm],
+        host: machine[:ssh_host],
+        host_ip: "127.0.0.1",
+        id: "ssh"
+
+      # Настройки VirtualBox
+      node.vm.provider "virtualbox" do |vb|
+
+        # Использовать DNS-резолвер хостовой macOS
+        vb.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
+
+        vb.name = machine[:hostname]
+        vb.memory = machine[:ram]
+        vb.cpus = machine[:core]
+        vb.gui = false
+
+      end
+
+      # Автоматическая установка Docker
+      node.vm.provision "shell", inline: <<-'EOF'
+
+        set -eu
+
+        export DEBIAN_FRONTEND=noninteractive
+
+        apt-get update
+
+        apt-get install -y ca-certificates curl
+
+        install -m 0755 -d /etc/apt/keyrings
+
+        curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+          -o /etc/apt/keyrings/docker.asc
+
+        chmod a+r /etc/apt/keyrings/docker.asc
+
+        . /etc/os-release
+
+        echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable" \
+          > /etc/apt/sources.list.d/docker.list
+
+        apt-get update
+
+        apt-get install -y \
+          docker-ce \
+          docker-ce-cli \
+          containerd.io \
+          docker-buildx-plugin \
+          docker-compose-plugin
+
+        systemctl enable --now docker
+
+        docker --version
+        docker compose version
+
+      EOF
+
+    end
+
+  end
+
+end
