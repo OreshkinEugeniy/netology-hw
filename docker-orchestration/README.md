@@ -60,6 +60,7 @@ Hey, Netology
 </body>
 </html>
 
+<img width="741" height="269" alt="image" src="https://github.com/user-attachments/assets/6f737e7b-fca4-4f3d-949e-4576d6e81c77" />
 
 
 Удаление рабочего контейнера
