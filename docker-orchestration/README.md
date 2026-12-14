@@ -97,3 +97,12 @@ Dockerfile  README.md  hy.txt  index.html
 <img width="644" height="563" alt="image" src="https://github.com/user-attachments/assets/159f14b7-f7c9-4850-a830-b9a3dac9d7ad" />
 
 <img width="593" height="224" alt="image" src="https://github.com/user-attachments/assets/b6357c6f-fb1a-45c9-9fc4-58fee763d7b3" />
+
+Убрал compose.yaml
+<img width="734" height="395" alt="image" src="https://github.com/user-attachments/assets/c926acec-a634-4541-b7c9-de1acc3d529f" />
+
+Первое предупреждение: что атирбут "Version" устаревший, он будет проигнорирован. Это просто legacy-директива, которая сейчас не используется
+
+Второе предупреждение: Что есть один "осиротевший" сервис - docker-orchestration-portainer-1
+Просит запускать docker compose с флагом --remove-orphans при удалении или изменении имени сервиса. Сервис стал "осиротевшим", так как я убрал compose-файл, а контейнер все еще висит, без файла конфигурации в директории
+<img width="730" height="187" alt="image" src="https://github.com/user-attachments/assets/d880ca34-a511-4065-b935-c35fb488443e" />
