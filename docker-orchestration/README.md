@@ -86,3 +86,6 @@ root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker exec -it d
 root@df2c81cdc724:/# ls /data
 Dockerfile  README.md  hy.txt  index.html
 
+<img width="734" height="540" alt="image" src="https://github.com/user-attachments/assets/df6c6f91-66b5-48ae-b01f-35814fbaf46f" />
+
+<img width="720" height="193" alt="image" src="https://github.com/user-attachments/assets/e64b549d-e36d-4f6e-bd1d-cc4b864cf547" />
