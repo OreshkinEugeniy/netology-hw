@@ -90,3 +90,10 @@ Dockerfile  README.md  hy.txt  index.html
 <img width="734" height="540" alt="image" src="https://github.com/user-attachments/assets/df6c6f91-66b5-48ae-b01f-35814fbaf46f" />
 
 <img width="720" height="193" alt="image" src="https://github.com/user-attachments/assets/e64b549d-e36d-4f6e-bd1d-cc4b864cf547" />
+
+### Задание 5
+<img width="563" height="528" alt="image" src="https://github.com/user-attachments/assets/e7e0c236-f7f8-4f94-909c-66e135a800a8" />
+
+<img width="644" height="563" alt="image" src="https://github.com/user-attachments/assets/159f14b7-f7c9-4850-a830-b9a3dac9d7ad" />
+
+<img width="593" height="224" alt="image" src="https://github.com/user-attachments/assets/b6357c6f-fb1a-45c9-9fc4-58fee763d7b3" />
