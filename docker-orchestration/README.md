@@ -64,3 +64,25 @@ Hey, Netology
 
 Удаление рабочего контейнера
 docker rm -f custom-nginx-t2 custom-nginx-t2
+
+### Задание 4
+Вместо образов debian и centos использовал свой nginx из за проблем с первым PID
+
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker run -d --name debian -v $(pwd):/data nginx:1.0.0
+df2c81cdc72413b8571c3b63490ab8a81eb0deeeac576b9629ac86820a2a25d7
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker run -d --name centos -v $(pwd):/data nginx:1.0.0
+a2ed1cb66b5ea50c1a6567351d6b04dce8d8fb009b4012aebaf028d80c2c1713
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS     NAMES
+a2ed1cb66b5e   nginx:1.0.0   "/docker-entrypoint.\u2026"   3 seconds ago   Up 2 seconds   80/tcp    centos
+df2c81cdc724   nginx:1.0.0   "/docker-entrypoint.\u2026"   8 seconds ago   Up 8 seconds   80/tcp    debian
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker exec -it centos bash
+root@a2ed1cb66b5e:/# echo "hello netology" > /data/hy.txt
+root@a2ed1cb66b5e:/# exit
+exit
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# ls
+Dockerfile  hy.txt  index.html  README.md
+root@ubuntu:/home/oreshkinem/netology-hw/docker-orchestration# docker exec -it debian bash
+root@df2c81cdc724:/# ls /data
+Dockerfile  README.md  hy.txt  index.html
+
