@@ -8,7 +8,7 @@ https://github.com/OreshkinEugeniy/shvirtd-example-python
 
 ### Задание 5
 backup.sh
-
+```
 #!/bin/bash
 
 set -euo pipefail
@@ -50,11 +50,13 @@ printf '%s' "$MYSQL_PASSWORD" | docker run --rm -i \
   ' -- "$MYSQL_USER" "$MYSQL_DATABASE" > "$TEMP_FILE"
 
 test -s "$TEMP_FILE"
-
-
-crontab:
-#minute hour    day     month   week    command
-*       *       *       *       *       bash /opt/shvirtd-example-python/backup.sh
 mv "$TEMP_FILE" "$BACKUP_DIR/mysql_${DATE}.sql"
 
 echo "Backup completed successfully"
+```
+
+crontab:
+```
+#minute hour    day     month   week    command
+*       *       *       *       *       bash /opt/shvirtd-example-python/backup.sh
+```
