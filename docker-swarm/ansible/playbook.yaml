@@ -1,0 +1,8 @@
+- name: Setup dokcer swarm cluster
+  hosts: managers:workers
+  become: true
+  gather_facts: true
+  
+  roles:
+    - docker-installation-role
+    - docker-swarm-role

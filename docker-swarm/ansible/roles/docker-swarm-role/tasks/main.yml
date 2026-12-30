@@ -1,0 +1,58 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for docker-swarm-role
+
+- name: Check Swarm status
+  ansible.builtin.command: >
+    docker info --format '{% raw %}{{.Swarm.LocalNodeState}}{% endraw %}'
+  register: swarm_status
+  changed_when: false
+
+- name: Initialize Docker Swarm
+  ansible.builtin.command: >
+    docker swarm init
+    --advertise-addr {{ swarm_manager_ip }}
+    --availability drain
+  when:
+    - inventory_hostname == swarm_manager
+    - swarm_status.stdout == "inactive"
+
+- name: Get manager token
+  ansible.builtin.command: docker swarm join-token -q manager
+  delegate_to: "{{ swarm_manager }}"
+  run_once: true
+  register: manager_token
+  changed_when: false
+  no_log: true
+
+- name: Get worker token
+  ansible.builtin.command: docker swarm join-token -q worker
+  delegate_to: "{{ swarm_manager }}"
+  run_once: true
+  register: worker_token
+  changed_when: false
+  no_log: true
+
+- name: Join managers to Swarm
+  ansible.builtin.command: >
+    docker swarm join
+    --token {{ manager_token.stdout }}
+    --advertise-addr {{ ansible_facts.default_ipv4.address }}
+    --availability drain
+    {{ swarm_manager_ip }}:{{ swarm_port }}
+  when:
+    - inventory_hostname in groups['managers']
+    - inventory_hostname != swarm_manager
+    - swarm_status.stdout == "inactive"
+  no_log: true
+
+- name: Join workers to Swarm
+  ansible.builtin.command: >
+    docker swarm join
+    --token {{ worker_token.stdout }}
+    --advertise-addr {{ ansible_facts.default_ipv4.address }}
+    {{ swarm_manager_ip }}:{{ swarm_port }}
+  when:
+    - inventory_hostname in groups['workers']
+    - swarm_status.stdout == "inactive"
+  no_log: true
