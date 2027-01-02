@@ -3,7 +3,7 @@
 <img width="821" height="54" alt="image" src="https://github.com/user-attachments/assets/bfa8c4de-cc63-424e-b064-42db8d98cfde" />
 
 
-### Задание 2
+### Задание 1
 FROM python:3.12-slim AS builder
 WORKDIR /app
 COPY requirements.txt .
@@ -22,6 +22,14 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"]
 <img width="1369" height="736" alt="image" src="https://github.com/user-attachments/assets/13947644-75af-4498-ae41-39aa7d5a1193" />
 
 ### Задание 4
+#!/bin/bash
+cd /opt
+if [[ ! -d "shvirtd-example-python" ]; then
+  git pull https://github.com/netology-code/shvirtd-example-python.git
+fi
+cd shvirtd-example-python
+docker compose up -d --build
+
 <img width="434" height="267" alt="image" src="https://github.com/user-attachments/assets/5fdbb130-b3ae-49c8-87af-48bfe2106da3" />
 
 https://github.com/OreshkinEugeniy/shvirtd-example-python
