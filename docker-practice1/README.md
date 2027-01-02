@@ -5,8 +5,6 @@
 
 ### Задание 2
 FROM python:3.12-slim AS builder
-
-#  \u0412\u0430\u0448 \u043a\u043e\u0434 \u0437\u0434\u0435\u0441\u044c #
 WORKDIR /app
 COPY requirements.txt .
 RUN python -m venv /opt/venv \
@@ -17,7 +15,7 @@ WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY . .
 ENV PATH="/opt/venv/bin:$PATH"
-# \u0417\u0430\u043f\u0443\u0441\u043a\u0430\u0435\u043c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e uvicorn, \u0434\u0435\u043b\u0430\u044f \u0435\u0433\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u043c \u043f\u043e \u0441\u0435\u0442\u0438
+
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"]
 
 ### Задание 3
